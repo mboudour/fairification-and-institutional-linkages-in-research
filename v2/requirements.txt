@@ -1,0 +1,11 @@
+dimcli
+pandas
+numpy
+scipy
+networkx
+python-igraph
+leidenalg
+statsmodels
+scikit-learn
+shap
+matplotlib
