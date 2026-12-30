@@ -18,15 +18,6 @@ __pycache__/
 .vscode/
 .idea/
 
-# Source and record-level data remain local. Only named reviewed aggregate releases
-# below are permitted; the exceptions must remain after these broad rules.
-/v1/data/*
-!/v1/data/README.md
-/v1/derived_outputs/*
-!/v1/derived_outputs/README.md
-/v1/figures/*
-!/v1/figures/README.md
-/v1/manuscript/*
 
 # Raw Dimensions/API material wherever it is written
 **/02_dimensions_raw/
@@ -59,36 +50,18 @@ __pycache__/
 *.eps
 
 # Reviewed non-record-level NMF outputs permitted for reproducibility.
-!/v1/derived_outputs/thematic/
-!/v1/derived_outputs/thematic/README.md
-!/v1/derived_outputs/thematic/topic_model_summary.csv
-!/v1/derived_outputs/thematic/topic_sizes.csv
-!/v1/derived_outputs/thematic/topic_terms.csv
-!/v1/derived_outputs/thematic/topic_stability_detail.csv
-!/v1/derived_outputs/thematic/bipole_screen.csv
-!/v1/derived_outputs/thematic/validation_checks.csv
-!/v1/derived_outputs/thematic/topic_2_to_3_crosswalk.csv
 
 # Reviewed aggregate-only certified-results release; no identifiers or record-level files.
-!/v1/derived_outputs/released_results/
-!/v1/derived_outputs/released_results/README.md
-!/v1/derived_outputs/released_results/*.csv
 
 # Reviewed aggregate-only figures used by the public dashboard.
-!/v1/figures/manuscript/
-!/v1/figures/manuscript/*.png
-!/v1/figures/manuscript/*.pdf
-!/v1/figures/manuscript/figure_captions.md
 
 # Manuscript source, bibliography, figures, and build products remain outside GitHub.
 # The reviewed uploaded draft PDF is the sole exception in this folder.
-/v1/manuscript/*
-!/v1/manuscript/draft_October2026.pdf
 
-# v2: scripts, manuscript source, compiled draft and its figures are public.
-!/v2/manuscript/
-!/v2/manuscript/main.pdf
-!/v2/manuscript/figs/
-!/v2/manuscript/figs/*.pdf
-!/v2/data/
-!/v2/data/t1_library_sense.csv
+# Manuscript source, compiled draft, figures and the T1 labels are public.
+!/manuscript/
+!/manuscript/main.pdf
+!/manuscript/figs/
+!/manuscript/figs/*.pdf
+!/data/
+!/data/t1_library_sense.csv
