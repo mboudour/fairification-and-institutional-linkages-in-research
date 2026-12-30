@@ -90,3 +90,5 @@ __pycache__/
 !/v2/manuscript/main.pdf
 !/v2/manuscript/figs/
 !/v2/manuscript/figs/*.pdf
+!/v2/data/
+!/v2/data/t1_library_sense.csv

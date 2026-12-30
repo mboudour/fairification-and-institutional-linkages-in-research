@@ -11,7 +11,8 @@ Giannis Tsakonas (University of Patras). Draft, December 2026.
 | `manuscript/refs.bib`, `refs_intro.bib` | bibliography |
 | `manuscript/quotient_macros.tex` | weighted assortativity values used in figure captions (written by `s13c`) |
 | `manuscript/figs/` | the seven figures of the manuscript |
-| `scripts/` | the full pipeline, `s01`–`s16` |
+| `scripts/` | the full pipeline, `s01`–`s17` |
+| `data/t1_library_sense.csv` | sense of *library* for the 149 keyword-subset papers (Scopus EID, Dimensions ID, label) |
 | `scripts/run_analysis.sh` | runs the pipeline in order |
 | `scripts/build_manuscript.sh` | copies figures and macros into `manuscript/` and compiles it |
 
@@ -37,6 +38,7 @@ Figure files and figure numbers:
 | `s03b_grants_datasets_v2.py`, `s04b_funder_names.py` | grants (amounts, funders) and datasets |
 | `s04_build_networks.py` | citation graph, bibliographic coupling and co-citation graphs, hypergraph |
 | `s05b_lib_affil_v2.py` | library-authored papers (T2) from author affiliations |
+| `s05c_library_sense_check.py` | rule-based classification of the sense of *library* and its agreement with the reading-based one |
 | `s06_communities.py` | Leiden communities |
 | `s07_matching.py` | matched comparison papers |
 | `s08_confirmatory.py`, `s08b_sensitivity.py` | brokerage and interdisciplinarity tests, sensitivity and equivalence |
@@ -47,6 +49,7 @@ Figure files and figure numbers:
 | `s13_figures_tables_v2.py`, `s13c_quotient_graphs_v3.py` | tables and quotient graphs |
 | `s14_t1_sense.py`, `s15_figures_t1.py` | tests and figures for library-related papers (T1) |
 | `s16_predictability_figure.py` | predictability figure |
+| `s17_robustness_t1.py` | isolation at 1, 2 and 3 shared references; models with the rule-based T1 |
 
 ## Running it
 
@@ -59,6 +62,6 @@ bash scripts/build_manuscript.sh
 
 The pipeline needs, in `data/00_input/`, the Scopus export of Papachristopoulos et al. (2026)
 (`full_dataset.csv`) and the classification of the keyword subset by the sense of *library*
-(`t1_library_sense.csv`), and a Dimensions API key in `dimensions_api_key.txt` at the project root. These are not in
-the repository: the Scopus export belongs to the source study, and raw Dimensions records are subject to the
-Dimensions terms of use. Static network figures use Graphviz (`neato`). Python packages: see `requirements.txt`.
+(`t1_library_sense.csv`, copied from `v2/data/`), and a Dimensions API key in `dimensions_api_key.txt` at the project
+root. The Scopus export and the raw Dimensions records are not in the repository: the export belongs to the source
+study, and Dimensions records are subject to the Dimensions terms of use. Static network figures use Graphviz (`neato`). Python packages: see `requirements.txt`.
