@@ -31,9 +31,11 @@ ER = pd.read_csv(PROC / "edges_corpus_cites_ref.csv")[["corpus_id", "ref_id"]].d
 ER = ER[ER.corpus_id.isin(N.dim_id)]
 pi = {p: i for i, p in enumerate(N.dim_id)}
 ri = {r: i for i, r in enumerate(ER.ref_id.unique())}
-AM = sp.csr_matrix((np.ones(len(ER)), (ER.corpus_id.map(pi), ER.ref_id.map(ri))), shape=(len(N), len(ri)))
-SH = (AM @ AM.T).tocsr(); SH.setdiag(0); SH.eliminate_zeros()
-maxshare = np.asarray(SH.max(axis=1).todense()).ravel()
+A = sp.csr_matrix((np.ones(len(ER)), (ER.corpus_id.map(pi), ER.ref_id.map(ri))), shape=(len(N), len(ri)))
+U = sp.triu(A @ A.T, k=1).tocoo()          # shared references, each pair once, no self-pairs
+maxshare = np.zeros(len(N))
+np.maximum.at(maxshare, U.row, U.data)
+np.maximum.at(maxshare, U.col, U.data)
 ctrl = "C(yband) + C(type) + for46 + lrefs"
 rows, lines = [], []
 for th in (1, 2, 3):
@@ -64,7 +66,7 @@ T = pd.DataFrame(rows)
 T.to_csv(TAB / "s17_robustness_t1.csv", index=False)
 pd.set_option("display.width", 200)
 out = [f"rule-based T1: {N.T1r.sum()} papers ({(N.T1r & N.T1i).sum()} also reading-based T1)",
-       f"threshold 2 reproduces measures.csv isolates: {int((N.iso2 == N.isolate).all()) if 'isolate' in N else 'n/a'}",
+       f"threshold 2 reproduces measures.csv isolates: {int((N.iso2 == N.isolate).all())} (isolates {N.iso2.sum()} vs {N.isolate.sum()})",
        ""] + lines + ["", T.round(4).to_string(index=False)]
 (LOG / "s17_summary.txt").write_text("\n".join(out) + "\n")
 print("\n".join(out))
